@@ -1,0 +1,1083 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Shop Layout</title>
+   
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #4b2c20;
+    }
+
+   .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            position: relative;
+            z-index: 10;
+            background-color: orange;
+
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .logo img {
+            width: 50px; /* Logo image width */
+            margin-right: 10px;
+            border-radius: 50%;
+            background-color: white;
+            padding: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #3f1a0e;
+            margin: 0 15px;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #ffffff; /* White hover effect */
+        }
+
+        /* ------------------ HERO SECTION STYLES ------------------ */
+        .hero-section {
+            flex-grow: 1; /* Makes sure the section fills available space */
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 50px 80px;
+            position: relative;
+            z-index: 1; /* Above the pattern */
+            background-color: orange;
+        }
+
+        /* Left Side: Graphic */
+        .hero-graphic {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            /* Placeholder for the complex red/gold graphic */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Simple circular placeholder for the complex graphic */
+        
+.mandala {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            
+            position: absolute;
+            opacity: 0.85;
+            
+            /* Creating the three-circle overlay effect */
+        }
+        .mandala:nth-child(1) { top: 0; left: 0; }
+        .mandala:nth-child(2) { top: 120px; left: 120px; }
+        .mandala:nth-child(3) { top: 120px; left: -120px; }
+
+        /* Right Side: Content */
+        .hero-content {
+            max-width: 450px;
+            text-align: right;
+            padding-bottom: 50px;
+        }
+
+        .product-tag {
+            background-color: #3f1a0e; /* Dark Brown Background */
+            color: #f59e0b; /* Mustard Text */
+            font-size: 0.9em;
+            font-weight: 600;
+            padding: 8px 15px;
+            display: inline-block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h2 {
+            font-size: 3.5em;
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #3f1a0e;
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            font-weight: 400;
+            color: #3f1a0e;
+            opacity: 0.8;
+        }
+
+        /* ------------------ FOOTER/SLIDER DOTS STYLES ------------------ */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            border-top: 5px solid #3f1a0e; /* Dark Brown Bottom Strip */
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ffffff; /* White dots */
+            margin: 0 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .dot.active {
+            background-color: #3f1a0e; /* Dark brown active dot */
+            transform: scale(1.2);
+        }
+
+    /* Top and bottom orange borders */
+    .coffee-section {
+      padding: 50px 10%;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-in-out;
+    }
+
+    .coffee-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .coffee-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    /* Left image collage */
+    .coffee-images {
+      flex: 1 1 40%;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .image-grid img {
+      width: 100%;
+      height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .image-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Right text content */
+    .coffee-content {
+      flex: 1 1 50%;
+    }
+
+    .coffee-content h2 {
+      font-size: 2rem;
+      color: #5b2c10;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .coffee-content hr {
+      width: 60px;
+      border: 2px solid #d19a2e;
+      margin: 15px 0;
+    }
+
+    .coffee-content p {
+      line-height: 1.6;
+      margin-bottom: 30px;
+      font-size: 1rem;
+      color: #333;
+    }
+/* Stats section */
+    .stats {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      text-align: center;
+      flex: 1 1 30%;
+    }
+
+    .stat-box .icon {
+      font-size: 30px;
+    }
+
+    .stat-box h3 {
+      color: #c66b00;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .stat-box p {
+      color: #4b2c20;
+      font-size: 0.9rem;
+    }
+
+   .container {
+    background-color: orange;
+    padding: 10px;
+   }
+    
+.title {
+      font-weight: 700;
+      font-size: 2rem;
+      text-align: center;
+      margin-top: 40px;
+      color: #5a2403;
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      color: #5a2403;
+    }
+
+    .divider {
+      width: 80px;
+      height: 3px;
+      margin: 10px auto 20px auto;
+      border-radius: 2px;
+    }
+
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #4b1d06;
+    }
+
+    .highlight {
+      font-style: italic;
+      font-weight: 600;
+      color: #7a1f05;
+      text-align: center;
+    }
+
+    .coffee-img {
+      width: 180px;
+      margin-top: 20px;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      margin-left: 1000px;
+    }
+
+    .dancers {
+      position: absolute;
+      top: 30%;
+      width: 130px;
+      opacity: 0.8;
+    }
+
+    .left-dancer {
+      right:  5%;
+    }
+
+    .right-dancer {
+      right: 5%;
+    }
+
+    .menu-container {
+background-color: #fffdfb;
+      font-family: "Poppins", sans-serif;
+      color: #4a2c1f;
+      border: 1px solid #c9a27e;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 1100px;
+      background-color: #fff;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .menu-header h2 {
+      color: #7a2e1a;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .menu-header p {
+      font-size: 1rem;
+      color: #804b2c;
+      margin-bottom: 0;
+    }
+
+    .menu-divider {
+      width: 100px;
+      height: 2px;
+      background-color: #b87b42;
+      margin: 8px auto;
+    }
+
+    .menu-left {
+      text-align: center;
+    }
+
+    .menu-left img {
+      width: 200px;
+      margin: 30px 0;
+    }
+
+    .menu-section {
+      text-align: center;
+      padding: 15px;
+    }
+
+    .menu-section img {
+      width: 100%;
+      border-radius: 6px;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .menu-section h5 {
+      color: #7a2e1a;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .menu-section p {
+      color: #5b3a25;
+      font-size: 15px;
+      margin-bottom: 0;
+    }
+
+    .footer-section {
+      border-top: 1px solid #c9a27e;
+      text-align: center;
+      padding-top: 15px;
+      margin-top: 30px;
+    }
+
+    .footer-section p {
+      color: #7a2e1a;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .delivery-logo {
+      width: 100px;
+      margin: 5px 10px;
+    }
+
+
+    .menu-container {
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 1100px;
+    margin: auto;
+
+  }
+
+  .menu-header h2 {
+    font-size: 28px;
+    color: #7b2d14;
+    margin-bottom: 5px;
+  }
+
+  .menu-header p {
+    font-size: 16px;
+    color: #8b6b57;
+    margin-bottom: 20px;
+  }
+
+  .menu-header hr {
+    width: 150px;
+    height: 2px;
+    background-color: #c09a7e;
+    border: none;
+    margin: 10px auto 30px;
+  }
+
+  .menu-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .menu-item {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 320px;
+    text-align: center;
+    padding-bottom: 15px;
+    transition: 0.3s;
+  }
+
+  .menu-item img {
+    width: 100%;
+    height: 220px;
+    border-radius: 12px 12px 0 0;
+    object-fit: cover;
+  }
+
+  .menu-item h3 {
+    font-size: 20px;
+    color: #7b2d14;
+    margin-top: 10px;
+  }
+
+  .menu-item p {
+    font-size: 14px;
+    color: #5a453a;
+    padding: 5px 15px;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 15px;
+    color: #4b2e1e;
+  }
+
+  .order-logos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+  }
+
+  .order-logos img {
+    width: 100px;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .order-logos img:hover {
+    transform: scale(1.1);
+  } 
+
+/* === Basic Reset & Font Setup === */
+
+
+/* === Main Promotional Container === */
+.promo-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    background-color: #6a2b20;
+    color: #f3e9d2; /* A warm, creamy off-white for text */
+    padding: 2rem 6%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* === Left Side: Text Content === */
+.content-left {
+    flex-basis: 45%;
+    z-index: 10;
+}
+
+.content-left h2 {
+    font-family: 'Lora', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.content-left h1 {
+    font-family: 'Lora', serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.content-left p {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 450px;
+    margin-bottom: 2.5rem;
+}
+
+.content-left h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.logos {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.logos img {
+    height: 40px;
+    /* This filter trick makes the logos white to match the design */
+    filter: brightness(0) invert(1) opacity(0.85);
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+.logos img[alt="Flipkart"]{
+    height: 35px; /* Adjusting for different logo aspect ratio */
+}
+
+.logos a:hover img {
+    filter: brightness(0) invert(1) opacity(1);
+    transform: scale(1.05);
+}
+
+/* === Right Side & Layered Images === */
+.content-right {
+    flex-basis: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.splash-image {
+    width: 100%;
+    max-width: 600px;
+    z-index: 5;
+    transition: transform 0.3s ease-out;
+}
+
+.pouch-image {
+    position: absolute;
+    width: 220px;
+    right: 7%;
+    bottom: 5%;
+    z-index: 15;
+    transition: transform 0.3s ease-out;
+}
+
+/* === Background Floating Beans === */
+.bg-bean {
+    position: absolute;
+    opacity: 0.4;
+    z-index: 1;
+    transition: transform 0.3s ease-out;
+}
+/* Positions are set via JS initially, but these are fallbacks */
+.bg-bean:nth-of-type(1) { width: 80px; top: 15%; left: 45%; }
+.bg-bean:nth-of-type(2) { width: 60px; top: 70%; left: 30%; }
+.bg-bean:nth-of-type(3) { width: 50px; top: 20%; right: 10%; }
+.bg-bean:nth-of-type(4) { width: 90px; bottom: 10%; left: 5%; }
+
+/* === Responsive Design for Smaller Screens === */
+@media (max-width: 992px) {
+    .promo-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 4rem 6%;
+    }
+
+    .content-left {
+        order: 2; /* Text comes after images on mobile */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .content-right {
+        order: 1;
+        margin-bottom: -5rem; /* Pull the text content up */
+    }
+
+    .pouch-image {
+        position: relative;
+        width: 180px;
+        right: auto;
+        bottom: auto;
+        order: 3;
+        margin-top: 2rem;
+    }
+
+    .bg-bean { opacity: 0.2; }
+}
+
+  .title-underline {
+            border-bottom: 2px solid #c53030; /* A reddish color */
+            padding-bottom: 4px;
+            display: inline-block;
+        }
+
+        .testimonial-card {
+            border: 2px solid #8c4b3f;
+            background-color: #ffffff;
+            text-align: center;
+        }
+        .text-brown-dark {
+            color: #5a2d27;
+        }
+        .star-gold {
+            color: #ffc107;
+        }
+        .decorative-border {
+            background-image: radial-gradient(#8c4b3f 20%, transparent 20%);
+            background-position: 0 0;
+            background-size: 15px 15px;
+            height: 15px;
+        }
+
+.testimonial-card {
+            border: 2px solid #8c4b3f;
+            background-color: #ffffff;
+        }
+        .text-brown-dark {
+            color: #5a2d27;
+        }
+        .star-gold {
+            color: #ffc107;
+        }
+        .decorative-border {
+            background-image: radial-gradient(#8c4b3f 20%, transparent 20%);
+            background-position: 0 0;
+            background-size: 15px 15px;
+            height: 15px;
+        }
+
+
+@media (max-width: 576px) {
+    .content-left h1 { font-size: 3rem; }
+    .content-left h2 { font-size: 1.5rem; }
+    .logos img { height: 30px; }
+    .logos img[alt="Flipkart"]{ height: 25px; }
+}
+
+
+  @media (max-width: 768px) {
+    .menu-item {
+      width: 90%;
+    }
+  }
+
+    @media (max-width: 768px) {
+      .menu-left img {
+        width: 150px;
+      }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .coffee-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .image-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .coffee-content h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+    <div class="background-pattern"></div>
+
+    <div class="header">
+        <div class="logo">
+            <img src="logo coffee.jpeg" alt="The Coffee House Logo">
+            
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Locations</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Media</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-graphic">
+          
+            <div class="mandala"></div>
+              <div class="mandala"></div>
+              <div class="mandala"></div>
+              <img src="manda.jpeg">
+            
+        </div>
+        
+        <div class="hero-content">
+            <span class="product-tag">OUR PRODUCTS</span>
+            <h2>Snack &<br>Beverages</h2>
+            <p>Every Sip is Healthy & Every<br>Bite is Delicious</p>
+        </div>
+    </div>
+
+    <div class="slider-dots">
+        <div class="dot active" data-slide="1"></div>
+        <div class="dot" data-slide="2"></div>
+        <div class="dot" data-slide="3"></div>
+        <div class="dot" data-slide="4"></div>
+    </div>
+
+  <section class="coffee-section">
+    <div class="coffee-container">
+
+      <!-- Left Side - Image Collage -->
+      <div class="coffee-images">
+        <div class="image-grid">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="coffee beans">
+          <img src="https://images.unsplash.com/photo-1510626176961-4b57d4fbad03" alt="coffee cups">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="coffee beans">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="coffee art">
+        </div>
+      </div>
+
+      <!-- Right Side - Text Content -->
+      <div class="coffee-content">
+        <h2>Our Traditional <br> <span>Coffee House</span></h2>
+        <hr>
+        <p>
+          The Coffee House is a treat for your hungry time with a celebration of the region's history,
+          traditions, and hospitality. Our signature offering is the filter coffee, a beloved beverage
+          that has been an integral part of South Indian households for generations. In addition to that
+          we serve our delicious South Indian snacks, such as fluffy idlis, and savory vadas, for your
+          between meals like 11 am and 4 pm.
+        </p>
+
+        <div class="stats">
+          <div class="stat-box">
+            <i class="icon">⭐</i>
+            <h3>18 Lakhs+</h3>
+            <p>Happy Customers</p>
+          </div>
+          <div class="stat-box">
+            <i class="icon">🏪</i>
+            <h3>14 Outlets</h3>
+            <p>In Prominent Areas</p>
+          </div>
+          <div class="stat-box">
+            <i class="icon">🍽️</i>
+            <h3>150+ Varieties</h3>
+            <p>of Delicious Food Items</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+     
+  <div class="container position-relative text-center py-5">
+   
+
+    <!-- Heading -->
+    <h1 class="title">South Indian</h1>
+    <h2 class="subtitle">Filter Coffee</h2>
+
+    <div class="divider"></div>
+
+    <!-- Description -->
+    <p class="content">
+      South India is very famous for its aromatic filter coffee. South Indian coffee is brewed in a coffee filter.
+      The South Indian filter coffee is nearly an institution – one that most thoroughbred Tamilians cannot do without,
+      especially popular in the southern states of <b>Tamil Nadu</b>, <b>Andhra Pradesh</b>, <b>Karnataka</b>, and <b>Kerala</b>.
+    </p>
+<br>
+    <p class="highlight">
+      We pride ourselves on offering the “best” filter coffee in town.
+    </p>
+
+  </div>
+  </section>
+<section class="coffee-container">
+    <div class="menu-container">
+    <div class="menu-header">
+      <h2>Our Menu</h2>
+      <p>Authentic South Indian Flavors</p>
+      <hr>
+    </div>
+    <div>
+      <img src="tea.jpeg">
+    </div>
+
+    <div class="menu-content">
+      <div class="menu-item">
+        <img src="tea cup.jpeg" alt="Beverages">
+        <h3>Beverages</h3>
+        <p>Our beverage line includes Hot filter coffee, tea, and Sukku Malli Coffee.</p>
+      </div>
+
+      <div class="menu-item">
+        <img src="bonda.jpeg" alt="Traditional Snacks">
+        <h3>Traditional Snacks</h3>
+        <p>Our Traditional Snacks include Dhal (Paruppu) Vada and Ragi Vada.</p>
+      </div>
+
+      <div class="menu-item">
+        <img src="snacks.jpeg" alt="Fusion Snacks">
+        <h3>Fusion Snacks</h3>
+        <p>Our Fusion Snacks include Cutlet, Veg roll, and Paneer Roll.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Taste the best at your doorstep. We are open for orders on</p>
+      <div class="order-logos">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Swiggy_logo.png" alt="Swiggy">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Zomato_logo.png" alt="Zomato">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+
+    <div class="promo-container">
+        
+        <div class="content-left">
+            <h2>Premium</h2>
+            <h1>Filter Coffee<br>Decoction</h1>
+            <p>Our Premium Liquid Filter Coffee decoction has 80% Coffee & 20% Chicory. It contains 70% Arabic & 30% Robusta.</p>
+            <h3>Shop the Filter Coffee Decoction on</h3>
+            <div class="logos">
+                <a href="#amazon" aria-label="Shop on Amazon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon.in">
+                </a>
+                
+            </div>
+        </div>
+
+        <div class="content-right">
+             <img src="coffee bean.jpeg" alt="Coffee bean splashing in liquid" class="splash-image parallax" data-speed="-15" data-rotate="15">
+        </div>
+
+</div>
+
+</section>
+
+<section>
+
+    <body class="bg-gray-50">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <div class="bg-white rounded-lg shadow-lg p-8 border-t-4 border-b-4 border-red-800">
+            <div class="flex flex-col md:flex-row items-center">
+
+                <!-- Image Section -->
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-12">
+                    <img src="van.jpeg" alt="An orange and white coffee truck with an awning and stools." class="rounded-lg">
+                </div>
+
+                <!-- Text Content Section -->
+                <div class="md:w-1/2 text-gray-700">
+                    <h2 class="text-xl font-semibold text-gray-800 text-center">Namma Ooru Break -</h2>
+                    <h1 class="text-2xl font-bold text-red-800 mb-6 text-center"><span class="title-underline">Our First Coffee Truck</span></h1>
+                    
+                    <p class="mb-4 text-base leading-relaxed">
+                        The Coffee Truck service offers the same traditional Tamil food on the streets of various locations in Coimbatore. The convenience of grabbing a snack or a light meal quickly, while on the move, is a great boon for busy residents of the city.
+                    </p>
+                    <p class="text-base leading-relaxed">
+                        The Coffee Truck has been customized to ensure convenient, hygienic, and safe food service. Not only has the truck become a popular sight in Coimbatore, the residents have also come to depend on it to get a quick snack or light meal.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<section>
+
+    <body class="flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-6xl mx-auto">
+        <!-- Main container for the testimonials section -->
+        <div class="text-center p-6 md:p-10">
+            <h1 class="text-3xl md:text-5xl font-bold text-brown-dark mb-8">
+                More than <span class="text-4xl md:text-6xl">10 Lakh+</span> Happy Customers
+            </h1>
+<div>
+            <!-- Grid container for the testimonial cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+
+                <!-- Testimonial Card 1 -->
+                <div class="testimonial-card rounded-lg p-6 flex flex-col items-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img class="w-24 h-24 rounded-full mb-4 border-4 border-white shadow-md" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&q=80" alt="Srinivas Muralidaran">
+                    <h3 class="text-xl font-bold text-brown-dark">Srinivas Muralidaran</h3>
+                    <p class="text-gray-500 mb-4">West Mambalam</p>
+                    <p class="text-gray-700 text-center mb-4 leading-relaxed">"Coffee is too good over here! Andhra Special Potharekulu sweet is also available here which is very good"</p>
+                    <div class="flex text-2xl star-gold">
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                    </div>
+                </div>
+            </div>
+                <!-- Testimonial Card 2 -->
+                 <div>
+                <div class="testimonial-card rounded-lg p-6 flex flex-col items-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img class="w-24 h-24 rounded-full mb-4 border-4 border-white shadow-md" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&q=80" alt="Sathish Ramakrishnan">
+                    <h3 class="text-xl font-bold text-brown-dark">Sathish Ramakrishnan</h3>
+                    <p class="text-gray-500 mb-4">Egmore</p>
+                    <p class="text-gray-700 text-center mb-4 leading-relaxed">"Amazing hang-out place for your quick mouthwatering snacks and your fabulous filter coffee. I recommend to all of you."</p>
+                    <div class="flex text-2xl star-gold">
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                    </div>
+                </div>
+                 </div>
+                <!-- Testimonial Card 3 -->
+                 <div>
+                <div class="testimonial-card rounded-lg p-6 flex flex-col items-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <img class="w-24 h-24 rounded-full mb-4 border-4 border-white shadow-md" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&q=80" alt="Viswanathan">
+                    <h3 class="text-xl font-bold text-brown-dark">Viswanathan</h3>
+                    <p class="text-gray-500 mb-4">Rathinapuri</p>
+                    <p class="text-gray-700 text-center mb-4 leading-relaxed">"Yelaneer Payasam and coffee are too good over here! Best spot for coffee lovers.!!!"</p>
+                    <div class="flex text-2xl star-gold">
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                        <span>&#9733;</span>
+                    </div>
+                </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+     <!-- Decorative border at the bottom -->
+    <div class="fixed bottom-0 left-0 right-0 decorative-border"></div>
+</section>
+<section>
+<body class="flex items-end justify-center min-h-screen">
+
+    <footer class="footer w-full pt-4">
+        <div class="footer-border"></div>
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo -->
+                <div class="flex items-center justify-center md:justify-start">
+                    <div class="footer-logo">
+                         <div class="coffee-bean"></div>
+                        <span>The Coffee House</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-1">
+                    <h3 class="text-2xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="footer-link">Home</a></li>
+                        <li><a href="#" class="footer-link">About Us</a></li>
+                        <li><a href="#" class="footer-link">Products</a></li>
+                        <li><a href="#" class="footer-link">Locations</a></li>
+                        <li><a href="#" class="footer-link">Gallery</a></li>
+                        <li><a href="#" class="footer-link">Media</a></li>
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Reach Us -->
+                <div class="md:col-span-1">
+                    <h3 class="text-2xl font-bold mb-4">Reach Us</h3>
+                    <p>The Indian Coffee House Private limited</p>
+                    <p>Coimbatore - 641025</p>
+                    <p>coffeehouse@gmail.com</p>
+                    <p>+91 32548 95512</p>
+                </div>
+
+                <!-- Social Media -->
+                <div class="md:col-span-1">
+                     <h3 class="text-2xl font-bold mb-4 text-center md:text-left">#Nammaoorusnack</h3>
+                     <div class="flex justify-center md:justify-start space-x-4 mt-4">
+                        <a href="#" class="social-icon text-3xl"><i class="fab fa-instagram-square"></i></a>
+                        <a href="#" class="social-icon text-3xl"><i class="fab fa-youtube-square"></i></a>
+                        <a href="#" class="social-icon text-3xl"><i class="fab fa-facebook-square"></i></a>
+                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="container mx-auto px-6">
+             <div class="border-t border-[#5a3a29] mt-8 mb-4"></div>
+             <p class="text-center text-lg pb-8">Copyright @2025</p>
+        </div>
+    </footer>
+
+
+</section>
+
+  <script>
+
+    // Fade-in animation on scroll
+    window.addEventListener('scroll', () => {
+      const section = document.querySelector('.coffee-section');
+      const position = section.getBoundingClientRect().top;
+      const screenPosition = window.innerHeight / 1.2;
+
+      if (position < screenPosition) {
+        section.classList.add('visible');
+      }
+    });
+
+    // Make visible when loaded
+    document.querySelector('.coffee-section').classList.add('visible');
+
+    // Simple interactivity (hover or alert example)
+  document.querySelectorAll('.menu-item img').forEach(img => {
+    img.addEventListener('click', () => {
+      
+    });
+  }); 
+  </script>
+</body>
+</html>
